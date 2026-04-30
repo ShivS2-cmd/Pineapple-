@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>For Pineapple 🍍</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;500&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      overflow: hidden;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .container {
+      display: flex;
+      width: 200vw;
+      height: 100vh;
+      transition: transform 1s ease;
+    }
+
+    .page {
+      width: 100vw;
+      height: 100vh;
+      position: relative;
+    }
+
+    .page1 {
+      background: linear-gradient(135deg, #ffd6e0, #ffeef2);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .page2 {
+      background: linear-gradient(135deg, #ffe4ec, #fff5f8);
+      text-align: center;
+      padding-top: 100px;
+    }
+
+    .doodle {
+      position: absolute;
+      border-radius: 50%;
+      opacity: 0.2;
+      filter: blur(40px);
+    }
+
+    .d1 { width: 200px; height: 200px; background: #ffb3c6; top: 10%; left: 5%; }
+    .d2 { width: 250px; height: 250px; background: #ffc2d1; bottom: 10%; right: 5%; }
+
+    .card {
+      background: rgba(255,255,255,0.3);
+      backdrop-filter: blur(15px);
+      padding: 40px;
+      border-radius: 20px;
+      text-align: center;
+    }
+
+    h1 {
+      font-family: 'Pacifico', cursive;
+      color: #ff6f91;
+    }
+
+    button {
+      margin-top: 15px;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 10px;
+      background: #ffb3c6;
+      color: white;
+      cursor: pointer;
+    }
+
+    #message {
+      margin-top: 30px;
+      font-size: 18px;
+      color: #555;
+      min-height: 60px;
+    }
+
+    .cute {
+      font-size: 40px;
+      margin: 10px;
+    }
+
+    #question {
+      display: none;
+      margin-top: 25px;
+    }
+
+    #noBtn {
+      position: absolute;
+      margin-left: 20px;
+    }
+
+    #cry {
+      margin-top: 10px;
+      font-size: 26px;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container" id="slider">
+
+  <!-- PAGE 1 -->
+  <div class="page page1">
+    <div class="doodle d1"></div>
+    <div class="doodle d2"></div>
+
+    <div class="card">
+      <h1>🎉 Happy Birthday 🍍</h1>
+      <button onclick="goNext()">Open Surprise 🎁</button>
+    </div>
+  </div>
+
+  <!-- PAGE 2 -->
+  <div class="page page2">
+    <div class="doodle d1"></div>
+    <div class="doodle d2"></div>
+
+    <div class="cute">🐰 🌷 🎂 🐰 🌸 🎂</div>
+
+    <h1>For Pineapple 🍍💖</h1>
+
+    <div id="message"></div>
+
+    <button onclick="finalMessage()">I have something to tell you...</button>
+
+    <!-- QUESTION SECTION -->
+    <div id="question">
+      <h2>Do you like me? T_T 💖</h2>
+
+      <button onclick="sayYes()">Yes 💖</button>
+      <button id="noBtn"
+        onmouseover="moveNo()"
+        onclick="moveNo()"
+        ontouchstart="moveNo()">No 😢</button>
+
+      <div id="cry"></div>
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+
+  function goNext() {
+    document.getElementById("slider").style.transform = "translateX(-100vw)";
+    setTimeout(typeText, 800);
+  }
+
+  const text =
+    "Happy Birthday Pineapple 🍍💖 I hope today feels as soft and lovely as you are. You deserve all the happiness, all the cake, and all the smiles in the world 🎂✨";
+
+  function typeText() {
+    let i = 0;
+    function typing() {
+      if (i < text.length) {
+        document.getElementById("message").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typing, 40);
+      }
+    }
+    typing();
+  }
+
+  function finalMessage() {
+    document.getElementById("message").innerHTML =
+      "ok so… i know it’s your birthday 😭 but i just wanted to say… i really love you thiiiiiiiiiiiiiiiiiiiiiiiiiiiiis much <3 🍍💖";
+
+    setTimeout(() => {
+      document.getElementById("question").style.display = "block";
+    }, 1200);
+  }
+
+  function sayYes() {
+    document.getElementById("message").innerHTML =
+      "I KNEW ITTTT 😭💖🍍 happiest moment ever!!!";
+  }
+
+  function moveNo() {
+    const btn = document.getElementById("noBtn");
+
+    const x = Math.random() * 200 - 100;
+    const y = Math.random() * 80;
+
+    btn.style.transform = `translate(${x}px, ${y}px)`;
+
+    document.getElementById("cry").innerHTML = "😭😭😭";
+  }
+
+</script>
+
+</body>
+</html>
